@@ -1,0 +1,26 @@
+/*
+ * Practice typography — the system typeface + LQ.AI type scale.
+ * Loaded by the /lq-ai/* layout only (not globally) per ADR 0009.
+ *
+ * ADR 0045 §4: SF on Apple devices, Segoe UI on Windows, the platform's
+ * sans-serif elsewhere. No web font is shipped.
+ */
+
+:root {
+  --lq-font-sans: -apple-system, 'SF Pro Text', 'Segoe UI', sans-serif;
+  --lq-font-numeric: var(--lq-font-sans);
+  --lq-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+.lq-shell {
+  font-family: var(--lq-font-sans);
+  color: var(--lq-text);
+  /* Was on :root, where it leaked to Open WebUI's pages after a client-side visit
+     to /lq-ai. */
+  font-variant-numeric: tabular-nums;
+}
+
+/* The type scale (ADR 0045 §4) lives in LqText and LqTitle
+   (components/shared/types.ts, LQ_TYPE_SCALE). The .lq-text-label, -caption,
+   -body-sm, -body, -panel-h, -page-h and -welcome classes were migrated to them
+   and removed; the token guard keeps them out. */
